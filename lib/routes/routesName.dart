@@ -1,0 +1,20 @@
+import 'package:get/get.dart';
+import 'package:skilllsprints/screens/homeScreen.dart';
+import 'package:skilllsprints/screens/splashScreen.dart';
+
+class RouteName{
+  static const String initial= "/";
+  static const String homePage = "/home-page";
+  static const String addSkills = "/add-skills";
+
+  static String getInitial() => initial;
+  static String getHomePage() => homePage;
+  static String getAddSkillPage() => addSkills;
+
+  static List<GetPage> routes =[
+    GetPage(name: initial,  page:()=> Splashscreen())  ,
+    GetPage(name: homePage, page: ()=> Homescreen()),
+    GetPage(name: addSkills, page:()=> Splashscreen())
+  ];
+
+}

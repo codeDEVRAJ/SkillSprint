@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+
+class Listofskill extends StatelessWidget {
+  final String title;
+  final IconData iconData;
+  final int number;
+  final double percent;
+
+  Listofskill({
+    super.key,
+    required this.iconData,
+    required this.title,
+    required this.number,
+    required this.percent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      child: Card(
+
+        elevation: 3,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 23),
+                  ),
+                  Spacer(),
+                  Icon(iconData, size: 20, color: Colors.black),
+                ],
+              ),
+              SizedBox(height: 10),
+              Text(
+                "$number / 100 Days",
+                style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600),
+              ),
+              SizedBox(height: 30),
+              Row(
+                children: [
+                  Expanded(
+                    child: LinearProgressIndicator(
+                      value: percent,
+                      minHeight: 8,
+                      valueColor: AlwaysStoppedAnimation(Colors.blue),
+                    ),
+                  ),
+                  SizedBox(width: 6),
+                  ElevatedButton(
+                    onPressed: () {},
+                    child: Icon(
+                      Icons.edit_attributes,
+                      size: 30,
+                      color: Colors.deepPurple,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
