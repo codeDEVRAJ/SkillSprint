@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:skilllsprints/screens/addskillScreen.dart';
 import 'package:skilllsprints/screens/homeScreen.dart';
 import 'package:skilllsprints/screens/splashScreen.dart';
 
@@ -14,7 +15,7 @@ class RouteName{
   static List<GetPage> routes =[
     GetPage(name: initial,  page:()=> Splashscreen())  ,
     GetPage(name: homePage, page: ()=> Homescreen()),
-    GetPage(name: addSkills, page:()=> Splashscreen())
+    GetPage(name: addSkills, page:()=> Addskillscreen())
   ];
 
 }

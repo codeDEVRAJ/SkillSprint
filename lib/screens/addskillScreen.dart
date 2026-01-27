@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:skilllsprints/widgets/addskillWidgets/skillButton.dart';
+import 'package:skilllsprints/widgets/addskillWidgets/textfieldSkills.dart';
+class Addskillscreen extends StatelessWidget {
+  const Addskillscreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    TextEditingController skillController = TextEditingController();
+    TextEditingController hoursController = TextEditingController();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Add Skill" , style: TextStyle(color: Colors.black , fontWeight: FontWeight.bold , fontSize: 24),),
+        centerTitle: true,
+        elevation: 4,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(15.0),
+        child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Skill Name" , style: TextStyle(color: Colors.black54 , fontSize: 24 , fontWeight: FontWeight.w500),),
+                  SizedBox(height: 20,) ,
+                  Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Textfieldskills(controller: skillController , title: "e.g. Master Python",),
+                  ) ,
+                ],
+              ) ,
+              SizedBox(height: 10,) ,
+
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Target" , style: TextStyle(color: Colors.black54 , fontWeight: FontWeight.w500 , fontSize: 24),) ,
+                  SizedBox(height: 20,) ,
+                  Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Textfieldskills(controller: hoursController , title: "e.g 100 hours",),
+                  )
+                ],
+              ),
+
+              SizedBox(height: 40,) ,
+              Skillbutton()
+
+            ],
+          ),
+      ),
+    );
+  }
+}

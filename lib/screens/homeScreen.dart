@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:skilllsprints/controller/progressConroller.dart';
+import 'package:skilllsprints/routes/routesName.dart';
 import 'package:skilllsprints/widgets/homeWidgets/listofSkill.dart';
 import 'package:skilllsprints/widgets/homeWidgets/searchBar.dart';
 import 'package:get/get.dart';
@@ -23,7 +24,9 @@ class _HomescreenState extends State<Homescreen> {
           ? Colors.black
           : Colors.white,
 
-      floatingActionButton: FloatingActionButton(onPressed: (){} , shape: CircleBorder(), child: Icon(CupertinoIcons.plus ),),
+      floatingActionButton: FloatingActionButton(onPressed: (){
+        Get.toNamed(RouteName.getAddSkillPage());
+      } , shape: CircleBorder(), child: Icon(CupertinoIcons.plus ),),
       appBar:
          AppBar(
           elevation: 3,
