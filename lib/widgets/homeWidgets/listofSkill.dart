@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:skilllsprints/routes/routesName.dart';
 
 class Listofskill extends StatelessWidget {
   final String title;
-  final IconData iconData;
   final int number;
   final double percent;
   final Color color;
 
   Listofskill({
     super.key,
-    required this.iconData,
     required this.title,
     required this.number,
     required this.percent,
-    required this.color
+    required this.color ,
   });
 
   @override
@@ -40,7 +41,9 @@ class Listofskill extends StatelessWidget {
                         fontSize: 23),
                   ),
                   Spacer(),
-                  Icon(iconData, size: 20, color: color),
+                IconButton(onPressed: (){
+                  Get.toNamed(RouteName.getEditSkillPage());
+                }, icon: Icon(Icons.edit, size: 30, color: color,) )
                 ],
               ),
               SizedBox(height: 10),

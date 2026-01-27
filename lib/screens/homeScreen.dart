@@ -61,18 +61,17 @@ class _HomescreenState extends State<Homescreen> {
             SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.all(15.0),
-              child: Obx(() => Listofskill(
-                iconData: Icons.edit,
-                title: "Learn Spanish",
+              child: Obx(()  => Listofskill(
+
+               title: "Learn Spanish",
                 color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
                 percent: widget._progressController.progress,
-              )),
+              ) ),
             ),
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Obx(() => Listofskill(
-                iconData: Icons.edit,
                 title: "Practice guitar",
                 color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
@@ -82,7 +81,6 @@ class _HomescreenState extends State<Homescreen> {
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Obx(() => Listofskill(
-                iconData: Icons.edit,
                 title: "Read a book",
                 color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
@@ -92,7 +90,6 @@ class _HomescreenState extends State<Homescreen> {
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Obx(() => Listofskill(
-                iconData: Icons.edit,
                 title: "Morning yoga",
                 color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
