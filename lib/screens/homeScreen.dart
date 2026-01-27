@@ -18,30 +18,42 @@ class _HomescreenState extends State<Homescreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Obx(() =>  Scaffold(
+      backgroundColor: widget._progressController.drk.value
+          ? Colors.black
+          : Colors.white,
+
       floatingActionButton: FloatingActionButton(onPressed: (){} , shape: CircleBorder(), child: Icon(CupertinoIcons.plus ),),
-      appBar: AppBar(
-        elevation: 3,
-        backgroundColor: Colors.white,
-        title: Text(
-          "SkillSprint",
-          style: TextStyle(color: Colors.black, fontSize: 24, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Icon(Icons.settings_outlined, size: 24, color: Colors.black),
+      appBar:
+         AppBar(
+          elevation: 3,
+          backgroundColor:widget._progressController.drk.value ? Colors.black : Colors.white,
+          title: Text(
+            "SkillSprint",
+            style: TextStyle(color:widget._progressController.drk.value ? Colors.white :  Colors.black, fontSize: 24, fontWeight: FontWeight.bold),
           ),
-        ],
-      ),
+          centerTitle: true,
+          actions: [
+            Obx(() => IconButton(onPressed: (){
+              widget._progressController.drk.value = !widget._progressController.drk.value;
+              Get.changeTheme(widget._progressController.drk.value ? ThemeData.dark() : ThemeData.light());
+            },
+                icon: widget._progressController.drk.value ? Icon(Icons.sunny , color: Colors.orange,)  : Icon(Icons.dark_mode , color: Colors.black,))),
+            IconButton(
+              icon: Icon(Icons.settings_outlined, color:widget._progressController.drk.value ? Colors.white :  Colors.black),
+              onPressed: () {},
+            ),
+          ],
+
+        ),
+
       body: SingleChildScrollView(
         child: Column(
           children: [
             SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.all(15.0),
-              child: Searchbar(searchController: controller),
+              child: Searchbar(searchController: controller , color: widget._progressController.drk.value ? Colors.white : Colors.white),
             ),
             SizedBox(height: 20),
             Padding(
@@ -49,6 +61,7 @@ class _HomescreenState extends State<Homescreen> {
               child: Obx(() => Listofskill(
                 iconData: Icons.edit,
                 title: "Learn Spanish",
+                color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
                 percent: widget._progressController.progress,
               )),
@@ -58,6 +71,7 @@ class _HomescreenState extends State<Homescreen> {
               child: Obx(() => Listofskill(
                 iconData: Icons.edit,
                 title: "Practice guitar",
+                color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
                 percent: widget._progressController.progress,
               )),
@@ -67,6 +81,7 @@ class _HomescreenState extends State<Homescreen> {
               child: Obx(() => Listofskill(
                 iconData: Icons.edit,
                 title: "Read a book",
+                color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
                 percent: widget._progressController.progress,
               )),
@@ -76,6 +91,7 @@ class _HomescreenState extends State<Homescreen> {
               child: Obx(() => Listofskill(
                 iconData: Icons.edit,
                 title: "Morning yoga",
+                color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
                 percent: widget._progressController.progress,
               )),
@@ -83,6 +99,7 @@ class _HomescreenState extends State<Homescreen> {
           ],
         ),
       ),
+    )
     );
   }
 }

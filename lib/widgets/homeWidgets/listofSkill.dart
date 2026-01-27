@@ -5,6 +5,7 @@ class Listofskill extends StatelessWidget {
   final IconData iconData;
   final int number;
   final double percent;
+  final Color color;
 
   Listofskill({
     super.key,
@@ -12,6 +13,7 @@ class Listofskill extends StatelessWidget {
     required this.title,
     required this.number,
     required this.percent,
+    required this.color
   });
 
   @override
@@ -19,7 +21,6 @@ class Listofskill extends StatelessWidget {
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: Card(
-
         elevation: 3,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -34,19 +35,19 @@ class Listofskill extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                        color: Colors.black,
+                        color: color,
                         fontWeight: FontWeight.bold,
                         fontSize: 23),
                   ),
                   Spacer(),
-                  Icon(iconData, size: 20, color: Colors.black),
+                  Icon(iconData, size: 20, color: color),
                 ],
               ),
               SizedBox(height: 10),
               Text(
                 "$number / 100 Days",
                 style: TextStyle(
-                    color: Colors.black,
+                    color: color,
                     fontSize: 20,
                     fontWeight: FontWeight.w600),
               ),

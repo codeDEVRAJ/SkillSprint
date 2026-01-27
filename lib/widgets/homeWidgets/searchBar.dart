@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 class Searchbar extends StatelessWidget {
   final TextEditingController searchController;
+  final Color color;
 
-   Searchbar({super.key , required this.searchController});
+   Searchbar({super.key , required this.searchController , required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -12,6 +13,8 @@ class Searchbar extends StatelessWidget {
         controller: searchController,
         decoration: InputDecoration(
           contentPadding: EdgeInsets.all(15),
+          filled: true,
+          fillColor: color,
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10) ,
             borderSide: BorderSide(
