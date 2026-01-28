@@ -66,7 +66,9 @@ class Listofskill extends StatelessWidget {
                   ),
                   SizedBox(width: 6),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Get.toNamed(RouteName.getDetailViewPage());
+                    },
                     child: Icon(
                       Icons.edit_attributes,
                       size: 30,

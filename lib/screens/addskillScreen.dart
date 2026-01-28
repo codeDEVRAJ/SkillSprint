@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:skilllsprints/controller/progressConroller.dart';
 import 'package:skilllsprints/widgets/addskillWidgets/skillButton.dart';
 import 'package:skilllsprints/widgets/addskillWidgets/textfieldSkills.dart';
+import 'package:get/get.dart';
 class Addskillscreen extends StatelessWidget {
-  const Addskillscreen({super.key});
-
+   Addskillscreen({super.key});
+final progressController _progressController = Get.put(progressController());
   @override
   Widget build(BuildContext context) {
     TextEditingController skillController = TextEditingController();
@@ -11,7 +13,8 @@ class Addskillscreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Add Skill" , style: TextStyle(color: Colors.black , fontWeight: FontWeight.bold , fontSize: 24),),
+        title: Text("Add Skill" , style: TextStyle(
+            color: _progressController.drk.value ? Colors.white : Colors.black, fontWeight: FontWeight.bold , fontSize: 24),),
         centerTitle: true,
         elevation: 4,
       ),
@@ -26,7 +29,8 @@ class Addskillscreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Skill Name" , style: TextStyle(color: Colors.black54 , fontSize: 24 , fontWeight: FontWeight.w500),),
+                  Text("Skill Name" , style: TextStyle(    color: _progressController.drk.value ? Colors.white : Colors.black,
+                      fontSize: 24 , fontWeight: FontWeight.w500),),
                   SizedBox(height: 20,) ,
                   Padding(
                     padding: const EdgeInsets.all(15.0),
@@ -40,7 +44,8 @@ class Addskillscreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Target" , style: TextStyle(color: Colors.black54 , fontWeight: FontWeight.w500 , fontSize: 24),) ,
+                  Text("Target" , style: TextStyle(    color: _progressController.drk.value ? Colors.white : Colors.black,
+                      fontWeight: FontWeight.w500 , fontSize: 24),) ,
                   SizedBox(height: 20,) ,
                   Padding(
                     padding: const EdgeInsets.all(15.0),

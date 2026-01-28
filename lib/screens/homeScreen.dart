@@ -62,7 +62,6 @@ class _HomescreenState extends State<Homescreen> {
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Obx(()  => Listofskill(
-
                title: "Learn Spanish",
                 color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
