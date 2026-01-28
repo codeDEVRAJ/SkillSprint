@@ -44,7 +44,9 @@ class _HomescreenState extends State<Homescreen> {
                 icon: widget._progressController.drk.value ? Icon(Icons.sunny , color: Colors.orange,)  : Icon(Icons.dark_mode , color: Colors.black,))),
             IconButton(
               icon: Icon(Icons.settings_outlined, color:widget._progressController.drk.value ? Colors.white :  Colors.black),
-              onPressed: () {},
+              onPressed: () {
+                Get.toNamed(RouteName.getSettingScreen());
+              },
             ),
           ],
 
