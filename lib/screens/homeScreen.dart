@@ -1,10 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:skilllsprints/controller/progressConroller.dart';
+import 'package:skilllsprints/model/skillModel.dart';
 import 'package:skilllsprints/routes/routesName.dart';
 import 'package:skilllsprints/widgets/homeWidgets/listofSkill.dart';
 import 'package:skilllsprints/widgets/homeWidgets/searchBar.dart';
 import 'package:get/get.dart';
+
+import '../controller/SkillController.dart';
 class Homescreen extends StatefulWidget {
   Homescreen({super.key});
 
@@ -13,6 +16,10 @@ class Homescreen extends StatefulWidget {
   @override
   State<Homescreen> createState() => _HomescreenState();
 }
+final SkillController _skillController = Get.put(SkillController());
+final skill= _skillController.skills[0];
+
+
 
 class _HomescreenState extends State<Homescreen> {
   TextEditingController controller = TextEditingController();
@@ -21,8 +28,7 @@ class _HomescreenState extends State<Homescreen> {
   Widget build(BuildContext context) {
     return Obx(() =>  Scaffold(
       backgroundColor: widget._progressController.drk.value
-          ? Colors.black
-          : Colors.white,
+          ? Colors.black : Colors.white,
 
       floatingActionButton: FloatingActionButton(onPressed: (){
         Get.toNamed(RouteName.getAddSkillPage());
@@ -64,11 +70,13 @@ class _HomescreenState extends State<Homescreen> {
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Obx(()  => Listofskill(
-               title: "Learn Spanish",
+
+               title: "${justCheck()}",
                 color: widget._progressController.drk.value ? Colors.white : Colors.black,
                 number: 12,
                 percent: widget._progressController.progress,
               ) ),
+
             ),
             Padding(
               padding: const EdgeInsets.all(15.0),
