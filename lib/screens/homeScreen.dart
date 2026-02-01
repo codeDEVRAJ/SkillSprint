@@ -10,16 +10,14 @@ import 'package:get/get.dart';
 import '../controller/SkillController.dart';
 class Homescreen extends StatefulWidget {
   Homescreen({super.key});
-
   final progressController _progressController = Get.put(progressController());
+
 
   @override
   State<Homescreen> createState() => _HomescreenState();
 }
+
 final SkillController _skillController = Get.put(SkillController());
-final skill= _skillController.skills[0];
-
-
 
 class _HomescreenState extends State<Homescreen> {
   TextEditingController controller = TextEditingController();
@@ -31,7 +29,8 @@ class _HomescreenState extends State<Homescreen> {
           ? Colors.black : Colors.white,
 
       floatingActionButton: FloatingActionButton(onPressed: (){
-        Get.toNamed(RouteName.getAddSkillPage());
+        Get.toNamed(RouteName.getAddSkillPage()
+        );
       } , shape: CircleBorder(), child: Icon(CupertinoIcons.plus ),),
       appBar:
          AppBar(
@@ -58,57 +57,115 @@ class _HomescreenState extends State<Homescreen> {
 
         ),
 
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Searchbar(searchController: controller , color: widget._progressController.drk.value ? Colors.white : Colors.white),
-            ),
-            SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Obx(()  => Listofskill(
+      body:  SafeArea(
+        
+        child: SingleChildScrollView(
+          child: Column(
+              children: [
+                SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: Searchbar(searchController: controller , color: widget._progressController.drk.value ? Colors.white : Colors.white),
+                ),
+                SizedBox(height: 20),
+                Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: Obx(()  {
+                    if(_skillController.skills.isEmpty ){
+                     return emptySkillUI(context);
+                    }
+                    return SizedBox(
+                      child: ListView.builder(
+          
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: _skillController.skills.length,
+                        itemBuilder: (context , index)  {
+                          final skill = _skillController.skills[index];
+                          final val = _skillController.percentage(skill.completedHours, skill.targetHours);
 
-               title: "${justCheck()}",
-                color: widget._progressController.drk.value ? Colors.white : Colors.black,
-                number: 12,
-                percent: widget._progressController.progress,
-              ) ),
+                          return  Listofskill(title: skill.title,
+                                val: val /100,
+                                number: skill.completedHours,
+                                percent: widget._progressController.progress,
+                                onPressed2: (){
+                            Get.toNamed(RouteName.getEditSkillPage() ,arguments: skill);
 
+                            },
+                                onPressed: (){
+                                  Get.toNamed(RouteName.getDetailViewPage(),
+                                  arguments: skill
+                                  );
+                                },
+                                target:  skill.targetHours,
+                                color: widget._progressController.drk.value ? Colors.white : Colors.black,
+                            );
+          
+                                    }),
+                    ); }
+                  ),
+          
+                ),
+          
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Obx(() => Listofskill(
-                title: "Practice guitar",
-                color: widget._progressController.drk.value ? Colors.white : Colors.black,
-                number: 12,
-                percent: widget._progressController.progress,
-              )),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Obx(() => Listofskill(
-                title: "Read a book",
-                color: widget._progressController.drk.value ? Colors.white : Colors.black,
-                number: 12,
-                percent: widget._progressController.progress,
-              )),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Obx(() => Listofskill(
-                title: "Morning yoga",
-                color: widget._progressController.drk.value ? Colors.white : Colors.black,
-                number: 12,
-                percent: widget._progressController.progress,
-              )),
-            ),
-          ],
         ),
       ),
+
     )
+    );
+  }
+  Widget emptySkillUI(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(15.0),
+
+      child: Container(
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12) ,
+            color: Colors.white ,
+            boxShadow: [BoxShadow(
+                color: Colors.black12 ,
+                blurRadius: 2
+            )]
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+
+              Image(image: AssetImage("image/img1.png")) ,
+              SizedBox(height: 20,) ,
+              Text("No skill added yet" , style: TextStyle(color: Colors.black , fontSize: 30, fontWeight: FontWeight.bold),) ,
+              SizedBox(height: 20,) ,
+              Text("Get started by adding your first skill\n add begin tracking your progress!" , style: TextStyle(color: Colors.black45 , fontWeight: FontWeight.w400 , fontSize: 22),) ,
+              SizedBox(height: 20,) ,
+
+              SizedBox(
+                height: MediaQuery.of(context).size.width/6,
+                width: MediaQuery.of(context).size.width/2,
+
+                child: ElevatedButton(onPressed: (){
+                  Get.toNamed(RouteName.getAddSkillPage()
+                  );
+                },
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12) ,
+                      ) ,
+                      backgroundColor: Colors.deepPurple
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: Text("Add Skill" , style: TextStyle(color: Colors.white , fontWeight: FontWeight.w600 , fontSize: 20),),
+                    )),
+              ) ,
+
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

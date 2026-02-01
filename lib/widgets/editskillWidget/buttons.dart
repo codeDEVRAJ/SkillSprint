@@ -3,7 +3,8 @@ class Buttons extends StatelessWidget {
   final String title;
   final Color color;
   final Color textColor;
-  const Buttons({super.key , required this.title , required this.color , required this.textColor});
+  final VoidCallback onPressed;
+  const Buttons({super.key ,required this.onPressed ,  required this.title , required this.color , required this.textColor});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +13,7 @@ class Buttons extends StatelessWidget {
       child: SizedBox(
         height:  MediaQuery.of(context).size.height/17,
         width: MediaQuery.of(context).size.width/2,
-        child: ElevatedButton(onPressed: (){},
+        child: ElevatedButton(onPressed: onPressed,
             style: ElevatedButton.styleFrom(
               backgroundColor: color ,
               shape: RoundedRectangleBorder(

@@ -11,7 +11,7 @@ class Skill {
   String title;
   int targetHours;
   int completedHours;
-  DateTime createdAt;
+  String createdAt;
 
   Skill({
     this.id,
@@ -26,7 +26,7 @@ class Skill {
     String? title ,
     int? targetHours,
     int? completedHours,
-    DateTime? createdAt
+    String? createdAt
 
 }){
     return Skill(
@@ -44,7 +44,7 @@ class Skill {
         title: json['title'] as String,
         targetHours: json['targetHours'] as int,
         completedHours: json['completedHours'] as int,
-        createdAt: DateTime.parse(json['created']));
+        createdAt: json['createdAt'] as String);
   }
 
   Map<String,  dynamic> toJson() {

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:skilllsprints/controller/SkillController.dart';
 import 'package:skilllsprints/controller/progressConroller.dart';
+import 'package:skilllsprints/routes/routesName.dart';
 import 'package:skilllsprints/widgets/addskillWidgets/skillButton.dart';
 import 'package:skilllsprints/widgets/addskillWidgets/textfieldSkills.dart';
 import 'package:get/get.dart';
 class Addskillscreen extends StatelessWidget {
    Addskillscreen({super.key});
-final progressController _progressController = Get.put(progressController());
+final progressController _progressController = Get.find<progressController>();
+final SkillController _skillController = Get.find<SkillController>();
   @override
   Widget build(BuildContext context) {
     TextEditingController skillController = TextEditingController();
@@ -55,8 +58,20 @@ final progressController _progressController = Get.put(progressController());
               ),
 
               SizedBox(height: 40,) ,
-              Skillbutton()
+                  Skillbutton(onPressed: (){
+                    if(skillController.text.trim().isEmpty || hoursController.text.trim().isEmpty){
+                      GetSnackBar(
+                        title: "Invalid fields",
+                        message: "Fill all the fields",
+                        duration: Duration(seconds: 3),
+                        snackPosition: SnackPosition.TOP,
 
+                      );
+                    }else{
+                      _skillController.insertSkills(skillController.text.trim(), int.parse(hoursController.text.trim()), 0, DateTime.now().toIso8601String());
+                      Get.offNamed(RouteName.getHomePage());
+                    }
+                  },)
             ],
           ),
       ),

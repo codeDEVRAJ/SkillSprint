@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 class Textfieldupdateskill extends StatelessWidget {
-  const Textfieldupdateskill({super.key});
+  final String add;
+   TextEditingController mainController = TextEditingController();
+   Textfieldupdateskill({super.key , required this.add , required this.mainController});
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      controller: mainController,
       decoration: InputDecoration(
-        hintText: "e.g. 25" ,
+        hintText: "$add" ,
         hintStyle: TextStyle(color: Colors.black38 , fontSize: 24) ,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12) ,

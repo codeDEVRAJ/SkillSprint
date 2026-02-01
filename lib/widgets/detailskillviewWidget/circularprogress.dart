@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:skilllsprints/controller/progressConroller.dart';
 class Circularprogress extends StatelessWidget {
-  Circularprogress({super.key});
+  final double percent;
+  Circularprogress({super.key , required this.percent});
 
   final progressController _progressController = Get.find<progressController>();
 
@@ -35,14 +36,14 @@ class Circularprogress extends StatelessWidget {
                       width: MediaQuery.of(context).size.height/6,
                       child: CircularProgressIndicator(
                         strokeWidth: 16,
-                        value: _progressController.progress,
+                        value: percent,
                         valueColor: AlwaysStoppedAnimation(
                           Colors.greenAccent.shade200,
                         ),
                         backgroundColor: Colors.grey.shade300,
                       ),
                     ),
-                    Text("${(_progressController.progress * 100).toInt()}%" , style: TextStyle(
+                    Text("${(percent).toInt()}%" , style: TextStyle(
                       fontSize: 50,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,

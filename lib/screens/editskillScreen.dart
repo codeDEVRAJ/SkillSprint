@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:skilllsprints/controller/SkillController.dart';
 import 'package:skilllsprints/controller/progressConroller.dart';
+import 'package:skilllsprints/model/skillModel.dart';
 import 'package:skilllsprints/widgets/addskillWidgets/textfieldSkills.dart';
 import 'package:skilllsprints/widgets/deletebuttonWidget/deleteButton.dart';
 import 'package:skilllsprints/widgets/editskillWidget/buttons.dart';
@@ -7,12 +9,18 @@ import 'package:get/get.dart';
 class Editskillscreen extends StatelessWidget {
    Editskillscreen({super.key});
 
-  final progressController _progressController = Get.put(progressController());
-  @override
+  final progressController _progressController = Get.find<progressController>();
+  final SkillController _skillController = Get.find<SkillController>();
+   final Skill? skill = Get.arguments as Skill;
+   @override
   Widget build(BuildContext context) {
-    TextEditingController skillController = TextEditingController();
-    TextEditingController targetController = TextEditingController();
-    return Scaffold(
+     final skillController =
+     TextEditingController(text: skill!.title);
+
+     final targetController =
+     TextEditingController(text: skill!.targetHours.toString());
+
+     return  Scaffold(
       backgroundColor: _progressController.drk.value ? Colors.black : Colors.white,
       appBar: AppBar(
         elevation: 4,
@@ -35,7 +43,11 @@ class Editskillscreen extends StatelessWidget {
                     "This action cannot be undone" , style: TextStyle(color: Colors.black54 , fontSize: 18 , fontWeight: FontWeight.w400),) ,
                 contentPadding: EdgeInsets.all(15),
                 cancel: Deletebutton(title: "Cancel", color: Colors.white, textColor: Colors.black54, onPressed: () { Get.back();} ,) ,
-                confirm: Deletebutton(title: "Delete", color: Colors.redAccent.shade200, textColor: Colors.white, onPressed: () {  },) ,
+                confirm: Deletebutton(title: "Delete", color: Colors.redAccent.shade200, textColor: Colors.white, onPressed: () {
+                  _skillController.deleteSkill(skill!);
+                  Get.back();
+                  Get.back();
+                },) ,
                 );
 
             },
@@ -44,7 +56,7 @@ class Editskillscreen extends StatelessWidget {
         ],
       ),
 
-      body: Padding(padding: EdgeInsets.all(15) ,
+      body: skill == null ? Center(child: Text("No Skill0"),) : Padding(padding: EdgeInsets.all(15) ,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -52,11 +64,11 @@ class Editskillscreen extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Skill Name" , style: TextStyle( color: _progressController.drk.value ? Colors.white : Colors.black, fontSize: 20 , fontWeight: FontWeight.w500),) ,
+              Text("Enter skill" , style: TextStyle( color: _progressController.drk.value ? Colors.white : Colors.black, fontSize: 20 , fontWeight: FontWeight.w500),) ,
               SizedBox(height: 10,) ,
               Padding(
                 padding: const EdgeInsets.all(15.0),
-                child: Textfieldskills(controller: skillController, title: "Edit your Skills"),
+                child: Textfieldskills(controller: skillController, title: skill!.title),
               ) ,
             ],
           ),
@@ -72,7 +84,7 @@ class Editskillscreen extends StatelessWidget {
               SizedBox(height: 10,) ,
               Padding(
                 padding: const EdgeInsets.all(15.0),
-                child: Textfieldskills(controller: targetController, title: "365"),
+                child: Textfieldskills(controller: targetController, title: skill!.targetHours.toString()),
               )
             ],
           ) ,
@@ -82,9 +94,23 @@ class Editskillscreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Buttons(title: "Update", color: Colors.deepPurpleAccent, textColor: Colors.white) ,
+              Buttons(title: "Update",onPressed: (){
+                if(skillController.text.trim().isEmpty || targetController.text.trim().isEmpty){
+                  GetSnackBar(title: "Invalid fileds", message: "Fill all the fields complete",snackPosition: SnackPosition.TOP , duration: Duration(seconds: 2),);
+                }else{
+                  final updateSkill = skill?.copyWith(
+                    title: skillController.text.trim(),
+                    targetHours:int.parse(targetController.text.trim()),
+                    createdAt: DateTime.now().toIso8601String()
+                  );
+                  _skillController.editSKill(updateSkill!);
+                  Get.back();
+                }
+              }, color: Colors.deepPurpleAccent, textColor: Colors.white) ,
               SizedBox(width: 8,) ,
-              Buttons(title: "Cancel", color: Colors.white, textColor: Colors.black)
+              Buttons(title: "Cancel",onPressed: (){
+
+              }, color: Colors.white, textColor: Colors.black)
             ],
           )
 

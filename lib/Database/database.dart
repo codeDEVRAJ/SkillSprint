@@ -23,7 +23,8 @@ class SkillDatabase{
     await db.execute('''
     CREATE TABLE ${SkillModel.tableName1}(
     ${SkillModel.id} $idType, 
-${SkillModel.targetHours}    targetHours $intType , 
+    ${SkillModel.title} $textType,
+${SkillModel.targetHours}  $intType , 
     ${SkillModel.completedHours} $intType , 
     ${SkillModel.createdAt} $textType
     
@@ -43,4 +44,33 @@ ${SkillModel.targetHours}    targetHours $intType ,
     final result = await db!.query(SkillModel.tableName1);
     return result.map((json) => Skill.fromJson(json)).toList();
   }
+
+  Future<int> editSkill(Skill skill) async{
+    final db = await instance.database;
+    return  await db!.update(SkillModel.tableName1, skill.toJson() , where: "${SkillModel.id} = ?" , whereArgs: [skill.id]);
+     }
+
+
+     Future<int> deleteSkill(Skill skill) async{
+    final db = await instance.database;
+    return await db!.delete(SkillModel.tableName1 , where: "${SkillModel.id} = ?" , whereArgs: [skill.id]);
+     }
+
+     Future<int> updateProgress(Skill skill , int newHours) async{
+    final db = await instance.database;
+    final result = await db!.query(
+      SkillModel.tableName1,
+      columns: [SkillModel.completedHours],
+      where: "${SkillModel.id} = ?",
+      whereArgs: [skill.id],
+    );
+    int oldHours = 0;
+   if(result.isNotEmpty){
+     oldHours = result.first[SkillModel.completedHours] as int;
+   }
+   final totalHours = oldHours + newHours;
+   return await db.update(SkillModel.tableName1 , {SkillModel.completedHours : totalHours} , where: "${SkillModel.id} = ?" ,whereArgs: [skill.id]);
+  }
+
 }
+
