@@ -1,19 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:skilllsprints/controller/SkillController.dart';
 import 'package:skilllsprints/controller/progressConroller.dart';
 import 'package:skilllsprints/widgets/deletebuttonWidget/deleteButton.dart';
 import 'package:skilllsprints/widgets/settingWidget/tileSetting.dart';
 class Settingscreen extends StatelessWidget {
   Settingscreen({super.key});
 
-  final progressController _progrssController = Get.put(progressController());
+  final progressController _progrssController  =
+  Get.find<progressController>();
+  final SkillController _skillController = Get.find<SkillController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leadingWidth: 100,
         actions: [
-          Text("Settings" , style: TextStyle(color: _progrssController.drk.value ?Colors.white : Colors.black , fontWeight: FontWeight.bold , fontSize: 24),)
+          Padding(
+            padding: const EdgeInsets.all(9.0),
+            child: Text("Settings" , style: TextStyle(color: _progrssController.drk.value ?Colors.white : Colors.black , fontWeight: FontWeight.bold , fontSize: 24),),
+          )
         ],
         elevation: 4,
         leading:SizedBox(
@@ -37,7 +43,12 @@ class Settingscreen extends StatelessWidget {
                 title: "Delete All Data" ,
                 content: Text("Are you sure you want to delete all Data"
                     "this data can never be retrivable again" , style: TextStyle(color: Colors.black , fontSize: 16),) ,
-                confirm: Deletebutton(color: Colors.red.shade200, textColor: Colors.white, title: "Delete", onPressed: (){}) ,
+                confirm: Deletebutton(color: Colors.red.shade200, textColor: Colors.white, title: "Delete", onPressed: (){
+                  _skillController.getDeleteALlData();
+                  Get.back();
+                  Get.back();
+                  Get.back();
+                }) ,
                 cancel: Deletebutton(color: Colors.white,
                     textColor: Colors.black,
                     title: "Cancel", onPressed: (){
@@ -46,8 +57,15 @@ class Settingscreen extends StatelessWidget {
               );
             },
               child: Tilesetting(title: "Reset All Data" , color: Colors.redAccent)) ,
-          Tilesetting(title: "Dark Mode" ,color: _progrssController.drk.value ?Colors.white : Colors.black , icon: Icons.dark_mode,) ,
-          Tilesetting(title: "About Skillsprint",color: _progrssController.drk.value ?Colors.white : Colors.black , icon: Icons.apps,)
+          Obx(()=> Tilesetting(title: "Dark Mode" , onPressed: (){
+            _progrssController.drk.value = !_progrssController.drk.value;
+            Get.changeTheme(
+              _progrssController.drk.value
+                  ? ThemeData.dark()
+                  : ThemeData.light(),
+            );
+          },color: _progrssController.drk.value ?Colors.white : Colors.black , icon: Icons.dark_mode,)) ,
+          Obx(()=> Tilesetting(title: "About Skillsprint",color: _progrssController.drk.value ?Colors.white : Colors.black , icon: Icons.apps,))
         ],
       ),
 

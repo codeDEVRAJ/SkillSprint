@@ -28,7 +28,7 @@ class Circularprogress extends StatelessWidget {
             child: CircleAvatar(
               backgroundColor: CupertinoColors.white,
               radius: MediaQuery.of(context).size.width/4,
-              child:Obx(()=> Stack(
+              child:Stack(
                   alignment: Alignment.center,
                   children: [
                     SizedBox(
@@ -36,7 +36,7 @@ class Circularprogress extends StatelessWidget {
                       width: MediaQuery.of(context).size.height/6,
                       child: CircularProgressIndicator(
                         strokeWidth: 16,
-                        value: percent,
+                        value: percent / 100,
                         valueColor: AlwaysStoppedAnimation(
                           Colors.greenAccent.shade200,
                         ),
@@ -51,7 +51,6 @@ class Circularprogress extends StatelessWidget {
                     )
                   ]
               ),
-              )
             ),
           ),
         ),

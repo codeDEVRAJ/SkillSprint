@@ -57,12 +57,17 @@ Future<void> addProgress(Skill adDProgress , int newHours) async{
 }
 
 double percentage( int comple , int trgt) {
-  print("comple: $comple, trgt: $trgt");
+  print("comple: ${comple}, trgt: ${trgt}");
   if (trgt == 0) return 0;
    final per = (comple.toDouble() / trgt.toDouble()) * 100;
    print(per);
    return per;
 
+}
+
+Future<void> getDeleteALlData() async{
+    await SkillDatabase.instance.deleteAllData();
+    fetchSkills();
 }
 
 

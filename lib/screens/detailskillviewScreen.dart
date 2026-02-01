@@ -21,6 +21,10 @@ class Detailskillviewscreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    double getPercentage() {
+      return  _skillController.percentage(skill.completedHours , skill.targetHours );
+    }
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(onPressed: (){
@@ -48,11 +52,11 @@ class Detailskillviewscreen extends StatelessWidget {
         
               const SizedBox(height: 30),
         /// here is the issue ///
-              Circularprogress(percent: _skillController.percentage(skill.completedHours, skill.targetHours)),
+          Circularprogress(percent: getPercentage() ),
         
               const SizedBox(height: 20),
         
-              Statusdetail(targetHours: skill.targetHours, percent: _skillController.percentage(skill.completedHours, skill.targetHours) / 100),
+              Statusdetail(targetHours: skill.targetHours, completeHours : skill.completedHours),
         /// here is the issue ///
               const SizedBox(height: 40),
         
@@ -71,11 +75,22 @@ class Detailskillviewscreen extends StatelessWidget {
                                   title: skill.title,
                                   targetHours: skill.targetHours ,
                                 textController: textController,
-                                onPressed: (){
-                                _skillController.addProgress(skill, int.parse(textController.text.trim()));
-                                Get.back();
-                                Get.back();
-                                },
+                                onPressed: () {
+                                  if (textController.text
+                                      .trim()
+                                      .isEmpty) {
+                                    GetSnackBar(title: "Invalid number",
+                                      snackPosition: SnackPosition.TOP,
+                                      duration: Duration(seconds: 2),
+                                      message: "Please enter a valid number",);
+                                    return;
+                                  } else {
+                                    _skillController.addProgress(skill,
+                                        int.parse(textController.text.trim()));
+                                    Get.back();
+                                    Get.back();
+                                  }
+                                }
                               ),
         
                               SizedBox(height: 20),

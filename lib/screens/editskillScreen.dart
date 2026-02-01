@@ -109,7 +109,7 @@ class Editskillscreen extends StatelessWidget {
               }, color: Colors.deepPurpleAccent, textColor: Colors.white) ,
               SizedBox(width: 8,) ,
               Buttons(title: "Cancel",onPressed: (){
-
+                Get.back();
               }, color: Colors.white, textColor: Colors.black)
             ],
           )

@@ -41,7 +41,9 @@ class Textupdateskills extends StatelessWidget {
           SizedBox(height: 20,),
           Detailskillbutton(textColor: Colors.white, onPressed: onPressed, color: Colors.blue.shade800, title: "Save") ,
           SizedBox(height: 20,),
-          Detailskillbutton(textColor: Colors.grey, onPressed: (){}, color: Colors.white, title: "Cancel")
+          Detailskillbutton(textColor: Colors.grey, onPressed: (){
+            Get.back();
+          }, color: Colors.white, title: "Cancel")
 
         ],
       ),

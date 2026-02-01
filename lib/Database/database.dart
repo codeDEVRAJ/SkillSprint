@@ -72,5 +72,11 @@ ${SkillModel.targetHours}  $intType ,
    return await db.update(SkillModel.tableName1 , {SkillModel.completedHours : totalHours} , where: "${SkillModel.id} = ?" ,whereArgs: [skill.id]);
   }
 
+
+  Future<void> deleteAllData() async{
+    final db = await instance.database;
+    await db!.delete(SkillModel.tableName1);
+  }
+
 }
 
